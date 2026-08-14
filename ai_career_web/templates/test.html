@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 진로 테스트 | 인공지능데이터사이언스학과</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/test.js') }}" defer></script>
+</head>
+<body class="test-page">
+<header class="simple-header">
+  <a href="javascript:history.back()" class="back">← 이전 페이지</a>
+  <div class="simple-brand">인공지능데이터사이언스학과 <span>AI CAREER TEST</span></div>
+</header>
+
+<main class="test-main">
+  <div class="test-top">
+    <p class="section-label">AI CAREER TEST</p>
+    <h1>나의 AI 진로 성향을<br>확인해보세요.</h1>
+    <p>각 문장을 읽고 현재 나에게 얼마나 가까운지 선택해주세요.</p>
+  </div>
+
+  <form action="/result" method="post" id="careerForm">
+    {% for feature, question in questions %}
+    {% set n = loop.index %}
+    <section class="question-card" data-question="{{ n }}">
+      <div class="q-number">Q{{ "%02d"|format(n) }}</div>
+      <h2>{{ question }}</h2>
+      <div class="scale">
+        {% for value, label in [(1,'전혀 그렇지 않다'),(2,'그렇지 않다'),(3,'보통이다'),(4,'그렇다'),(5,'매우 그렇다')] %}
+        <label>
+          <input type="radio" name="q{{ n }}" value="{{ value }}">
+          <span class="circle">{{ value }}</span>
+          <small>{{ label }}</small>
+        </label>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <div class="submit-wrap">
+      <button class="primary-btn" type="submit">내 AI 진로 분석하기 <span>→</span></button>
+      <p>15개 문항에 모두 응답하면 결과를 확인할 수 있습니다.</p>
+    </div>
+  </form>
+</main>
+</body>
+</html>

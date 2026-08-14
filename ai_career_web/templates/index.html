@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>머신러닝으로 찾는 나의 AI 진로 | 세종대학교 인공지능데이터사이언스학과</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="home">
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-mark">SEJONG</div>
+    <div>
+      <strong>인공지능데이터사이언스학과</strong>
+      <span>Department of Artificial Intelligence Data Science</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#about">테스트 소개</a>
+    <a href="#roadmap">전공 흐름</a>
+    <a href="#careers">진로</a>
+    <a href="/test" class="nav-test">AI 진로 테스트</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="university">SEJONG UNIVERSITY · AI DATA SCIENCE</p>
+    <p class="hero-kicker">머신러닝으로 찾는 나의 AI 진로</p>
+    <h1><span>내가 좋아하는 것에서</span><span><em>AI 진로</em>를 찾아보세요.</span></h1>
+    <p class="hero-copy">
+      수학, 코딩, 데이터, 이미지·영상, 언어 AI, 서비스 기획에 대한
+      나의 관심을 머신러닝으로 분석해 나와 가까운 AI 진로 유형을 확인해보세요.
+    </p>
+    <a class="primary-btn" href="/test">AI 진로 테스트 시작하기 <span>→</span></a>
+    <p class="hero-note">15문항 · 약 3분 · 6가지 AI 진로 유형</p>
+  </div>
+  <div class="hero-scroll">SCROLL ↓</div>
+</section>
+
+<section id="about" class="intro section">
+  <div class="section-label">01 · ABOUT THE TEST</div>
+  <div class="intro-grid">
+    <div>
+      <h2>진로를 정해주는 AI가 아니라,<br><strong>진로를 탐색하는 AI</strong></h2>
+    </div>
+    <div>
+      <p>
+        참가자의 관심사와 학습 성향을 입력값으로 사용하고,
+        학습된 머신러닝 분류 모델이 응답 패턴을 분석해 AI·데이터 분야의 진로 유형을 추천합니다.
+      </p>
+      <p class="muted">
+        결과는 진로를 확정하는 것이 아니라, 지금의 관심사를 바탕으로
+        어떤 분야를 더 탐색해볼지 알아보는 참고 자료입니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="features section">
+  <div class="section-label">02 · HOW IT WORKS</div>
+  <div class="feature-grid">
+    <article><span>01</span><h3>나의 관심을 입력</h3><p>15개의 질문에 1~5점으로 답합니다.</p></article>
+    <article><span>02</span><h3>머신러닝으로 분석</h3><p>응답 데이터를 학습된 Random Forest 모델에 입력합니다.</p></article>
+    <article><span>03</span><h3>진로 유형 확인</h3><p>나와 가까운 AI 진로와 학과의 전공 흐름을 함께 확인합니다.</p></article>
+  </div>
+</section>
+
+<section id="roadmap" class="roadmap section">
+  <div class="section-label">03 · 2026 DEPARTMENT CURRICULUM</div>
+  <div class="roadmap-head">
+    <div><h2>인공지능데이터사이언스학과의<br>전공 흐름을 따라가 보세요.</h2></div>
+    <p>2026학년도 이수체계도를 기준으로 기초 역량부터<br>AI 핵심 교과목과 응용·설계 과목까지 이어지는 흐름입니다.</p>
+  </div>
+
+  <div class="year-roadmap">
+    <article>
+      <div class="year-title"><b>01</b><strong>1학년</strong></div>
+      <p class="year-desc">AI·데이터 학습을 위한 수학과 프로그래밍 기초</p>
+      <div class="course-tags">
+        <span>확률 및 통계</span><span>미적분학1</span><span>선형대수</span><span>공업수학1</span>
+        <span>인공지능 수학</span><span>C프로그래밍 및 실습</span><span>웹 프로그래밍</span><span>자료구조 및 실습</span>
+      </div>
+    </article>
+    <article>
+      <div class="year-title"><b>02</b><strong>2학년</strong></div>
+      <p class="year-desc">데이터 분석과 기계학습을 중심으로 전공 핵심 학습</p>
+      <div class="course-tags">
+        <span>인공지능과 빅데이터</span><span>데이터분석개론</span><span>기계학습</span><span>기계학습실습</span>
+        <span>데이터시각화</span><span>디지털신호처리</span><span>영상처리</span><span>수치해석</span>
+      </div>
+    </article>
+    <article>
+      <div class="year-title"><b>03</b><strong>3학년</strong></div>
+      <p class="year-desc">딥러닝과 AI 세부 분야를 확장하고 실무 역량 강화</p>
+      <div class="course-tags">
+        <span>딥러닝</span><span>딥러닝실습</span><span>컴퓨터비전</span><span>텍스트마이닝</span>
+        <span>자연어처리</span><span>생성형AI</span><span>시계열분석</span><span>강화학습</span><span>데이터베이스</span>
+      </div>
+    </article>
+    <article>
+      <div class="year-title"><b>04</b><strong>4학년</strong></div>
+      <p class="year-desc">문제 해결과 설계, 차세대 AI 응용 분야로 확장</p>
+      <div class="course-tags">
+        <span>인공지능문제해결및실습</span><span>SW AI 종합설계</span><span>Capstone디자인</span>
+        <span>데이터문제해결및실습</span><span>멀티모달AI</span><span>AR/VR/MR</span><span>Human-AI Interaction</span>
+        <span>Agentic AI</span><span>Physical AI</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="curriculum-source">
+    <div>
+      <span class="section-label">2026 CURRICULUM</span>
+      <strong>우리 학과 2026학년도 이수체계도</strong>
+      <p>실제 이수체계도에서 전공 과목과 선수·후수 흐름을 확인할 수 있습니다.</p>
+    </div>
+    <a href="https://home.sejong.ac.kr/bbs/bbslist.do?bbsid=2356&wslID=aidsdpt" target="_blank" rel="noopener">학과 이수체계도 보기 ↗</a>
+  </div>
+</section>
+
+<section id="careers" class="career section">
+  <div class="section-label">04 · AI CAREERS</div>
+  <h2>AI와 데이터로 연결되는<br><strong>다양한 진로</strong></h2>
+  <div class="career-list">
+    <span>AI Engineer</span><span>Data Scientist</span><span>ML Engineer</span>
+    <span>Computer Vision</span><span>NLP & Chatbot</span><span>AI Service Planner</span>
+    <span>Data Analyst</span><span>AI Researcher</span>
+  </div>
+</section>
+
+<section class="cta">
+  <p>내 관심사는 어떤 AI 진로와 가까울까?</p>
+  <a href="/test">테스트 해보기 →</a>
+</section>
+</main>
+
+<footer>
+  <div><strong>세종대학교 인공지능데이터사이언스학과</strong><span>Department of Artificial Intelligence Data Science</span></div>
+  <p>데이터로 미래를 설계하고, 인공지능으로 미래를 주도하다.</p>
+</footer>
+</body>
+</html>

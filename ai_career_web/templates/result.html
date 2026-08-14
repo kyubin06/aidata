@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ result.name }} | AI 진로 테스트</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page">
+<header class="simple-header">
+  <a href="javascript:history.back()" class="back">← 이전 페이지</a>
+  <div class="simple-brand">인공지능데이터사이언스학과 <span>AI CAREER TEST</span></div>
+</header>
+
+<main class="result-main">
+  <section class="result-hero">
+    <div class="result-copy">
+      <p class="result-eyebrow">{{ result.eyebrow }}</p>
+      <p class="section-label">YOUR AI CAREER TYPE</p>
+      <h1>{{ result.name }}</h1>
+      <h2>{{ result.title }}</h2>
+      <p>{{ result.desc }}</p>
+      <div class="keyword-row">
+        {% for item in result.keywords %}<span>{{ item }}</span>{% endfor %}
+      </div>
+    </div>
+    <div class="score-panel">
+      <p>가장 높은 진로 성향</p>
+      <strong>{{ scores[0][1] }}<small>%</small></strong>
+      <span>{{ scores[0][0] }}</span>
+    </div>
+  </section>
+
+  <section class="result-section">
+    <div class="section-label">01 · OTHER POSSIBILITIES</div>
+    <h2>나의 AI 진로 성향</h2>
+    <div class="score-list">
+      {% for name, score, code in scores %}
+      <div class="score-row">
+        <span>{{ name }}</span>
+        <div class="bar"><i style="width: {{ score }}%"></i></div>
+        <b>{{ score }}%</b>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="result-section">
+    <div class="section-label">02 · DEPARTMENT ROADMAP</div>
+    <h2>{{ result.name }}에게 추천하는 전공 흐름</h2>
+    <div class="path-grid">
+      {% for step in result.path %}
+      {% set parts = step.split(' · ', 1) %}
+      <div>
+        <span>{{ parts[0] }}</span>
+        <p>
+          {%- if parts|length > 1 -%}
+            {%- for course in parts[1].split('·') -%}
+              {{ course }}{% if not loop.last %}<br>{% endif %}
+            {%- endfor -%}
+          {%- else -%}
+            {{ step }}
+          {%- endif -%}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="result-section two-col">
+    <div>
+      <div class="section-label">03 · RECOMMENDED COURSES</div>
+      <h2>관련 전공 과목</h2>
+      <ul class="tag-list">{% for course in result.courses %}<li>{{ course }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <div class="section-label">04 · CAREER</div>
+      <h2>졸업 후 진로</h2>
+      <ul class="career-bullets">{% for career in result.careers %}<li>{{ career }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section class="notice">
+    <strong>이 결과는 진로를 결정하는 정답이 아닙니다.</strong>
+    <p>현재의 관심사와 응답 패턴을 머신러닝으로 분석한 진로 탐색 결과입니다. 결과를 계기로 관심 있는 전공 과목과 분야를 직접 경험해보세요.</p>
+  </section>
+
+  <div class="result-actions">
+    <a href="https://dept.sejong.ac.kr/aidsdpt/index.do" target="_blank" rel="noopener" class="outline-btn">인공지능데이터사이언스학과 홈페이지 <span>↗</span></a>
+    <a href="/" class="primary-btn">다시 테스트하기 <span>→</span></a>
+  </div>
+</main>
+
+<footer>
+  <div><strong>세종대학교 인공지능데이터사이언스학과</strong><span>Department of Artificial Intelligence Data Science</span></div>
+</footer>
+</body>
+</html>
